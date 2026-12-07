@@ -88,41 +88,77 @@ function ArrowRightIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-const PROJECTS = [
+type ProjectImageItem = {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+};
+
+type ProjectImage =
+  | { fit: "video"; src: string; alt: string }
+  | { fit: "cover"; stacked?: boolean; items: ProjectImageItem[] }
+  | (ProjectImageItem & { fit: "contain"; caption?: string });
+
+type ProjectData = {
+  id: string;
+  tag: string;
+  status: string | null;
+  title: string;
+  subtitle: string | null;
+  image: ProjectImage;
+  highlights: { label: string; en: string; th: string }[];
+  stack: string[];
+  github: string | null;
+  youtube: string | null;
+};
+
+const PROJECTS: ProjectData[] = [
   {
     id: "umbra-xdr",
     tag: "Featured Project",
-    status: "Ongoing" as string | null,
+    status: "Completed" as string | null,
     title: "Umbra XDR",
-    subtitle: "VSEG Teams — commissioned by SIAM AI Cloud",
+    subtitle:
+      "AI-Assisted EDR/XDR with Human-in-the-Loop Response — VSEG Team, commissioned by SIAM AI Cloud",
     image: {
-      fit: "contain" as const,
-      src: "/projects/siamai.webp",
-      width: 905,
-      height: 330,
-      alt: "SIAM AI Cloud logo",
-      caption: "Commissioned by SIAM AI Cloud",
+      fit: "cover" as const,
+      stacked: true,
+      items: [
+        {
+          src: "/projects/umbra-overview.webp",
+          width: 1800,
+          height: 915,
+          alt: "Umbra XDR SOC console — overview dashboard with alert volume, top rules, source IPs and priority alerts",
+        },
+        {
+          src: "/projects/umbra-response.webp",
+          width: 1800,
+          height: 916,
+          alt: "Umbra XDR SOC console — human-in-the-loop response page with block policy, case history and audit log",
+        },
+      ],
     },
     highlights: [
       {
         label: "The Challenge",
-        en: "Data volume and cyber threats keep growing more complex and constantly evolving. Legacy signature-based detection is often slow, generates too many false positives, and can't keep up with new attack patterns — leaving SOC teams overloaded. This project analyzes data in real time and uses AI to detect anomalous behavior, responding to threats automatically.",
-        th: "ปัจจุบันปริมาณข้อมูลและภัยคุกคามทางไซเบอร์มีความซับซ้อนและเปลี่ยนแปลงตลอดเวลา ระบบตรวจจับแบบเดิมที่พึ่งพา Signature มักล่าช้า แจ้งเตือนผิดพลาดสูง (False Positive) และตรวจจับภัยรูปแบบใหม่ไม่ทัน ส่งผลให้ทีม SOC ต้องแบกรับภาระหนัก โครงการนี้จึงถูกพัฒนาขึ้นเพื่อวิเคราะห์ข้อมูลแบบ Real-Time และใช้ AI ตรวจจับพฤติกรรมผิดปกติเพื่อตอบสนองต่อภัยคุกคามโดยอัตโนมัติ",
+        en: "Log volumes keep growing, and signature rules alone miss new attack behaviour. Fully automatic blocking, on the other hand, risks cutting off legitimate users. This project explores how AI can assist threat detection while keeping a human analyst in charge of high-impact response decisions.",
+        th: "ปริมาณ log เพิ่มขึ้นทุกวัน และกฎแบบ signature อย่างเดียวจับพฤติกรรมการโจมตีใหม่ๆ ไม่ทัน แต่ถ้าให้ระบบบล็อกอัตโนมัติทั้งหมดก็เสี่ยงตัดผู้ใช้ที่ไม่ได้ทำผิด โครงงานนี้จึงศึกษาการใช้ AI ช่วยตรวจจับภัยคุกคาม โดยให้ผู้วิเคราะห์เป็นคนตัดสินใจในการตอบสนองที่มีผลกระทบสูง",
       },
       {
         label: "Solution & Key Functions",
-        en: "AI-driven detection analyzes and flags abnormal behavior without relying on signatures. Real-time processing runs on the NVIDIA Morpheus Framework with H100 GPUs. Lightweight agents (Python/C++) paired with Sysmon collect deep-level logs, and automated alerts fire through Webhooks (LINE/Discord/Slack) with instant reports for the SOC team.",
-        th: "ใช้ AI วิเคราะห์และตรวจจับพฤติกรรมผิดปกติโดยไม่ต้องพึ่ง Signature ประมวลผลข้อมูลแบบ Real-Time ด้วย NVIDIA Morpheus Framework บน H100 GPUs ติดตั้ง Agent ขนาดเล็ก (Python/C++) ร่วมกับ Sysmon เพื่อเก็บ Logs เชิงลึก และแจ้งเตือนอัตโนมัติผ่าน Webhooks (LINE/Discord/Slack) พร้อมสร้างรายงานให้ทีม SOC ทันที",
+        en: "• Rule layer: Wazuh 4.14 with Sysmon (Windows), auditd (Linux) and Suricata network IDS, mapped to MITRE ATT&CK. Clear-cut events are blocked automatically.\n• AI layer: unsupervised anomaly detection, using a per-dimension robust z-score and an Isolation Forest built from seven days of normal behaviour. It is deployed as custom stages in NVIDIA Morpheus on an NVIDIA H100 GPU.\n• Human-in-the-loop response: in the UMBRA XDR web console, an analyst triages and escalates alerts, then approves blocks. Hard-coded guardrails (allowlist/denylist), a 120-second auto-unblock and an append-only audit log protect every block.",
+        th: "• ชั้นกฎ: Wazuh 4.14 ร่วมกับ Sysmon (Windows), auditd (Linux) และ Suricata (ตรวจจับทางเครือข่าย) จับคู่กับ MITRE ATT&CK เหตุการณ์ที่ชัดเจนจะถูกบล็อกอัตโนมัติ\n• ชั้น AI: ตรวจจับความผิดปกติแบบไม่มีผู้สอน ใช้ robust z-score รายมิติร่วมกับ Isolation Forest ที่สร้างจากพฤติกรรมปกติ 7 วัน แล้วนำขึ้นทำงานเป็น custom stage บน NVIDIA Morpheus และ GPU NVIDIA H100\n• การตอบสนองแบบ Human-in-the-Loop: ผู้วิเคราะห์คัดกรอง ส่งต่อ และอนุมัติการบล็อกผ่านเว็บ UMBRA XDR ทุกการบล็อกมีรั้วความปลอดภัยที่กำหนดในโค้ด (allowlist/denylist) ปลดบล็อกอัตโนมัติเมื่อครบ 120 วินาที และบันทึก audit log แบบเพิ่มได้อย่างเดียว",
       },
       {
-        label: "Impact",
-        en: "Adaptive Learning raises detection coverage for new attack patterns, real-time processing cuts incident response time, and GPU acceleration keeps costs down while scaling to large data volumes.",
-        th: "ยกระดับการตรวจจับภัยรูปแบบใหม่ด้วย Adaptive Learning ลดระยะเวลาตอบสนองต่อเหตุการณ์ด้วยการประมวลผลแบบ Real-Time และประหยัดต้นทุนพร้อมรองรับข้อมูลขนาดใหญ่ด้วย GPU Acceleration",
+        label: "Results",
+        en: "• Automatic blocking took effect 2.856–8.554 seconds after an alert.\n• Rule-layer coverage in breach-and-attack simulation rose from 1 to 5 of 9 decidable techniques.\n• GPU scores matched the CPU reference to within 2.8×10⁻¹⁶, with no alert flag changed. Isolation Forest scoring ran 36–66× faster than the fastest CPU configuration on 10 thousand to 10 million rows of synthetic data.\n• Findings we report openly: at the chosen operating point the Isolation Forest flagged 0 of 3 new attacks, while the robust z-score pinpointed the changed dimension in 3 of 3. No layer detected process injection.",
+        th: "• การบล็อกอัตโนมัติมีผลภายใน 2.856–8.554 วินาทีหลังเกิดการแจ้งเตือน\n• ชั้นกฎตรวจจับได้เพิ่มจาก 1 เป็น 5 จาก 9 เทคนิคที่ตัดสินผลได้ในการทดสอบ BAS\n• คะแนนบน GPU ต่างจาก CPU ไม่เกิน 2.8×10⁻¹⁶ และไม่มีผลการแจ้งเตือนเปลี่ยน การให้คะแนน Isolation Forest บน GPU เร็วกว่า CPU 36–66 เท่า ที่ข้อมูลสังเคราะห์ 1 หมื่นถึง 10 ล้านแถว\n• ข้อค้นพบที่เปิดเผยตรงๆ: ที่จุดใช้งานที่เลือก Isolation Forest ไม่แจ้งเตือนการโจมตีชุดใหม่เลย (0 จาก 3) ส่วน robust z-score ชี้มิติที่เปลี่ยนจริงได้ 3 จาก 3 และไม่มีชั้นใดตรวจจับ process injection ได้",
       },
       {
-        label: "Current Progress",
-        en: "Currently in the POC phase — building a pipeline that ingests logs, parses fields, applies detection rules, and renders results on a dashboard. The next phase adds AI, Kafka, and NVIDIA Morpheus to the system.",
-        th: "ตอนนี้อยู่ในช่วง POC — สร้าง pipeline รับ log เข้ามา แตกฟิลด์ข้อมูล เขียน rule ตรวจจับ และแสดงผลบน dashboard เฟสถัดไปคือการเพิ่ม AI, Kafka และ NVIDIA Morpheus เข้ามาในระบบ",
+        label: "Status",
+        en: "Completed as a senior project at Bangkok University (first semester, academic year 2026). Every experiment declared its pass criteria in advance and sealed its outputs with SHA-256. Future work includes streaming Kafka into Morpheus, adding data sources and measuring false positives in production.",
+        th: "เสร็จสิ้นในฐานะโครงงานจบการศึกษา มหาวิทยาลัยกรุงเทพ (ภาคการศึกษาที่ 1 ปีการศึกษา 2569) ทุกการทดลองประกาศเกณฑ์ผ่าน/ไม่ผ่านก่อนเห็นผล และผนึกผลด้วย SHA-256 งานต่อยอดได้แก่ การส่งข้อมูลจาก Kafka เข้า Morpheus แบบสตรีม การเพิ่มแหล่งข้อมูล และการวัดการแจ้งเตือนผิดในการใช้งานจริง",
       },
       {
         label: "Team & Advisor",
@@ -130,7 +166,15 @@ const PROJECTS = [
         th: "อาจารย์ที่ปรึกษา: ขวัญฤทัย กุลกิจเจริญ — ทีม: ธนกร จำนงประโคน, นวคุณ พรมโลก, ภูวดล ผิวขางกูล, ตรัณภพ นาจรูญ, ละอองทิพย์ พ่อครวงศ์",
       },
     ],
-    stack: ["NVIDIA Morpheus", "NVIDIA H100", "Python", "Wazuh", "Kafka"],
+    stack: [
+      "NVIDIA Morpheus",
+      "NVIDIA H100",
+      "Wazuh",
+      "Suricata",
+      "Isolation Forest",
+      "Python",
+      "Human-in-the-Loop",
+    ],
     github: null as string | null,
     youtube: null as string | null,
   },
@@ -461,9 +505,11 @@ export default function ProjectShowcase() {
             ) : project.image.fit === "cover" ? (
               <div
                 className={`grid aspect-4/3 overflow-hidden rounded-2xl ${
-                  project.image.items.length > 1
-                    ? "grid-cols-2 gap-1.5"
-                    : "grid-cols-1"
+                  "stacked" in project.image && project.image.stacked
+                    ? "grid-rows-2 gap-1.5"
+                    : project.image.items.length > 1
+                      ? "grid-cols-2 gap-1.5"
+                      : "grid-cols-1"
                 }`}
               >
                 {project.image.items.map((img) => (
@@ -473,7 +519,11 @@ export default function ProjectShowcase() {
                     alt={img.alt}
                     width={img.width}
                     height={img.height}
-                    triggerClassName="group relative block h-full w-full cursor-zoom-in overflow-hidden border border-white/15 text-left first:rounded-l-2xl last:rounded-r-2xl"
+                    triggerClassName={`group relative block h-full w-full cursor-zoom-in overflow-hidden border border-white/15 text-left ${
+                      "stacked" in project.image && project.image.stacked
+                        ? "first:rounded-t-2xl last:rounded-b-2xl"
+                        : "first:rounded-l-2xl last:rounded-r-2xl"
+                    }`}
                   >
                     <Image
                       src={img.src}
@@ -542,10 +592,10 @@ export default function ProjectShowcase() {
                     {h.label}
                   </p>
                   <div className="group relative grid cursor-default select-none">
-                    <p className="col-start-1 row-start-1 text-base leading-relaxed text-zinc-300 transition-opacity duration-500 ease-out group-hover:opacity-0 sm:text-lg">
+                    <p className="col-start-1 row-start-1 whitespace-pre-line text-base leading-relaxed text-zinc-300 transition-opacity duration-500 ease-out group-hover:opacity-0 sm:text-lg">
                       {h.en}
                     </p>
-                    <p className="font-kanit pointer-events-none col-start-1 row-start-1 text-base leading-relaxed text-zinc-300 opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100 sm:text-lg">
+                    <p className="font-kanit pointer-events-none col-start-1 row-start-1 whitespace-pre-line text-base leading-relaxed text-zinc-300 opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100 sm:text-lg">
                       {h.th}
                     </p>
                   </div>
