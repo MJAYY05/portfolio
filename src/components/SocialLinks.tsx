@@ -46,18 +46,21 @@ function MailIcon(props: SVGProps<SVGSVGElement>) {
 export const SOCIALS = [
   {
     label: "LinkedIn",
+    short: "LinkedIn",
     icon: LinkedInIcon,
     href: "https://www.linkedin.com/in/thanakorn-jamnongprakhon-5517a9393",
     target: "_blank",
   },
   {
     label: "@mj.wyvx",
+    short: "Instagram",
     icon: InstagramIcon,
     href: "https://www.instagram.com/mj.wyvx/",
     target: "_blank",
   },
   {
     label: "macvrtyuj@gmail.com",
+    short: "Email",
     icon: MailIcon,
     href: "mailto:macvrtyuj@gmail.com",
     target: undefined,
@@ -66,20 +69,19 @@ export const SOCIALS = [
 
 export default function SocialLinks() {
   return (
-    <ul className="flex flex-wrap items-center gap-3">
-      {SOCIALS.map(({ label, icon: Icon, href, target }) => (
+    <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] tracking-[0.16em] uppercase">
+      {SOCIALS.map(({ label, short, icon: Icon, href, target }) => (
         <li key={label}>
           <a
             href={href}
             target={target}
             rel={target ? "noopener noreferrer" : undefined}
-            className="group flex h-11 items-center overflow-hidden rounded-full border border-white/15 text-white transition-colors duration-300 hover:border-white/40 hover:bg-white/5"
+            title={label}
+            className="group flex items-center gap-2 text-paper/70 transition-colors duration-300 hover:text-paper"
           >
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center">
-              <Icon className="h-[18px] w-[18px]" />
-            </span>
-            <span className="max-w-0 overflow-hidden whitespace-nowrap text-sm font-medium tracking-wide opacity-0 transition-all duration-300 ease-out group-hover:max-w-xs group-hover:pr-5 group-hover:opacity-100">
-              {label}
+            <Icon className="h-3.5 w-3.5" />
+            <span className="border-b border-transparent group-hover:border-paper">
+              {short}
             </span>
           </a>
         </li>

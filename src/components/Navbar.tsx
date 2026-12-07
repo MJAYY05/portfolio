@@ -1,6 +1,6 @@
 "use client";
 
-import type { MouseEvent } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 
 type NavLink = {
   href: string;
@@ -16,6 +16,31 @@ const NAV_LINKS: NavLink[] = [
   { href: "#activity", short: "Activity", full: "Activity" },
 ];
 
+const bangkokTime = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Asia/Bangkok",
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+  hour12: false,
+});
+
+function BangkokClock() {
+  const [time, setTime] = useState<string | null>(null);
+
+  useEffect(() => {
+    const tick = () => setTime(bangkokTime.format(new Date()));
+    tick();
+    const id = window.setInterval(tick, 1000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  return (
+    <span className="tabular-nums" suppressHydrationWarning>
+      BKK {time ?? "--:--:--"}
+    </span>
+  );
+}
+
 export default function Navbar() {
   const openHeroView = (
     event: MouseEvent<HTMLAnchorElement>,
@@ -29,22 +54,22 @@ export default function Navbar() {
   };
 
   return (
-    <header className="site-navbar fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-5">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between rounded-full border border-white/10 bg-black/55 px-5 py-3 shadow-[0_12px_50px_rgba(0,0,0,0.35)] backdrop-blur-2xl sm:px-7">
+    <header className="site-navbar fixed inset-x-0 top-0 z-50 border-b border-paper/12 bg-ink/80 backdrop-blur-md">
+      <nav className="mx-auto flex h-12 max-w-[1500px] items-stretch justify-between px-3 font-mono text-[10px] tracking-[0.16em] uppercase sm:px-6 sm:text-[11px]">
         <a
           href="#top"
           onClick={(event) => openHeroView(event, "profile")}
-          className="group flex items-center gap-3 font-kanit text-xs font-semibold tracking-[0.3em] text-white sm:text-sm"
+          className="flex items-center gap-3 pr-4 text-paper hover:text-mute"
         >
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inset-0 animate-ping rounded-full bg-white/40" />
-            <span className="relative h-2 w-2 rounded-full bg-white" />
+          <span className="flex h-6 w-6 items-center justify-center bg-paper text-[10px] font-semibold tracking-normal text-ink">
+            TJ
           </span>
-          PORTFOLIO
+          <span className="hidden md:inline">Thanakorn J.</span>
         </a>
-        <ul className="flex items-center gap-3 text-[9px] font-medium uppercase tracking-widest text-zinc-400 sm:gap-8 sm:text-[11px]">
-          {NAV_LINKS.map((link) => (
-            <li key={link.href}>
+
+        <ul className="flex items-stretch">
+          {NAV_LINKS.map((link, i) => (
+            <li key={link.href} className="flex">
               <a
                 href={link.href}
                 onClick={
@@ -52,14 +77,25 @@ export default function Navbar() {
                     ? (event) => openHeroView(event, "about")
                     : undefined
                 }
-                className="nav-link relative block px-1 py-1.5 text-white/60 transition-colors duration-300 hover:text-white"
+                className="flex items-center gap-1.5 border-l border-paper/12 px-2.5 text-paper/60 hover:bg-paper hover:text-ink sm:px-4"
               >
+                <span className="hidden text-paper/30 sm:inline">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
                 <span className="sm:hidden">{link.short}</span>
                 <span className="hidden sm:inline">{link.full}</span>
               </a>
             </li>
           ))}
         </ul>
+
+        <div className="hidden items-center gap-2 border-l border-paper/12 pl-4 text-mute lg:flex">
+          <span
+            aria-hidden
+            className="h-1.5 w-1.5 bg-paper [animation:blink_1.2s_steps(1)_infinite]"
+          />
+          <BangkokClock />
+        </div>
       </nav>
     </header>
   );

@@ -12,14 +12,23 @@ export default function AboutText() {
       {[EN, TH].map((text, i) => (
         <div
           key={i}
-          className={`col-start-1 row-start-1 space-y-5 text-base leading-relaxed text-zinc-300 transition-opacity duration-500 ease-out sm:text-lg ${
+          className={`col-start-1 row-start-1 space-y-6 text-base leading-relaxed text-paper/75 transition-opacity duration-500 ease-out sm:text-lg ${
             i === 0
               ? "group-hover:opacity-0"
-              : "pointer-events-none font-kanit opacity-0 group-hover:opacity-100"
+              : "pointer-events-none font-thai opacity-0 group-hover:opacity-100"
           }`}
         >
           {text.split("\n\n").map((para, j) => (
-            <p key={j}>{para}</p>
+            <p
+              key={j}
+              className={
+                j === 0
+                  ? `text-2xl leading-snug text-paper sm:text-3xl ${i === 0 ? "font-display" : "font-light"}`
+                  : undefined
+              }
+            >
+              {para}
+            </p>
           ))}
         </div>
       ))}

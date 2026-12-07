@@ -310,7 +310,7 @@ function ProjectPreviewCard({
       type="button"
       onClick={onClick}
       aria-label={`${side === "left" ? "Previous" : "Next"} project: ${project.title}`}
-      className={`project-preview project-preview-${side} group absolute top-1/2 z-0 hidden aspect-4/3 w-[29%] overflow-hidden rounded-[1.75rem] border border-white/10 bg-zinc-950 text-left shadow-2xl lg:block`}
+      className={`project-preview project-preview-${side} group absolute top-1/2 z-0 hidden aspect-4/3 w-[29%] overflow-hidden border border-paper/20 bg-ink text-left lg:block`}
     >
       {project.image.fit === "video" ? (
         <video
@@ -319,7 +319,7 @@ function ProjectPreviewCard({
           loop
           autoPlay
           playsInline
-          className="h-full w-full object-cover grayscale transition duration-700 group-hover:grayscale-0"
+          className="h-full w-full object-cover"
         />
       ) : project.image.fit === "cover" ? (
         <Image
@@ -327,7 +327,7 @@ function ProjectPreviewCard({
           alt=""
           fill
           sizes="28vw"
-          className="object-cover grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0"
+          className="object-cover transition duration-700 group-hover:scale-105"
         />
       ) : (
         <Image
@@ -335,15 +335,15 @@ function ProjectPreviewCard({
           alt=""
           fill
           sizes="28vw"
-          className="bg-zinc-950 object-contain p-7 grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0"
+          className="bg-ink object-contain p-7 transition duration-700 group-hover:scale-105"
         />
       )}
-      <span className="absolute inset-0 bg-black/55 transition-colors duration-500 group-hover:bg-black/25" />
-      <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black via-black/60 to-transparent px-5 pt-12 pb-5">
-        <span className="mb-1 block font-mono text-[8px] tracking-[0.22em] text-zinc-500 uppercase">
-          {side === "left" ? "Previous" : "Next"}
+      <span className="absolute inset-0 bg-ink/55 transition-colors duration-500 group-hover:bg-ink/25" />
+      <span className="absolute inset-x-0 bottom-0 bg-ink px-4 py-3">
+        <span className="mb-1 block font-mono text-[9px] tracking-[0.22em] text-mute uppercase">
+          {side === "left" ? "← Previous" : "Next →"}
         </span>
-        <span className="font-kanit block truncate text-sm font-medium text-white/75">
+        <span className="block truncate font-display text-xl text-paper">
           {project.title}
         </span>
       </span>
@@ -402,22 +402,22 @@ export default function ProjectShowcase() {
         if (distance > 0) next();
         else previous();
       }}
-      className="project-carousel focus:outline-none focus-visible:ring-1 focus-visible:ring-white/40"
+      className="project-carousel focus:outline-none focus-visible:ring-1 focus-visible:ring-paper/40"
     >
-      <div className="flex flex-col gap-6 px-1 py-5 sm:px-3 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-6 border-b border-paper/12 px-1 py-5 sm:px-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex items-center gap-4">
           <p
             aria-live="polite"
-            className="font-mono text-xs tracking-[0.24em] text-zinc-400"
+            className="font-mono text-xs tracking-[0.24em] text-mute"
           >
-            <span className="text-white">
+            <span className="bg-paper px-1.5 py-0.5 text-ink">
               {String(activeIndex + 1).padStart(2, "0")}
             </span>
-            <span className="mx-2 text-zinc-700">/</span>
+            <span className="mx-2 text-paper/25">/</span>
             {String(PROJECTS.length).padStart(2, "0")}
           </p>
-          <span className="h-px w-10 bg-white/15" />
-          <p className="max-w-55 truncate text-[10px] font-medium tracking-[0.2em] text-zinc-500 uppercase sm:max-w-none">
+          <span className="h-px w-10 bg-paper/20" />
+          <p className="max-w-55 truncate font-mono text-[10px] tracking-[0.2em] text-mute uppercase sm:max-w-none">
             {project.title}
           </p>
         </div>
@@ -433,14 +433,14 @@ export default function ProjectShowcase() {
                 }
                 aria-label={`Show project ${index + 1}: ${item.title}`}
                 aria-current={index === activeIndex ? "true" : undefined}
-                className={`relative h-1 overflow-hidden rounded-full transition-all duration-500 ${
+                className={`relative h-1 overflow-hidden transition-all duration-500 ${
                   index === activeIndex
-                    ? "w-12 bg-white/20"
-                    : "w-5 bg-white/10 hover:bg-white/30"
+                    ? "w-12 bg-paper/20"
+                    : "w-5 bg-paper/15 hover:bg-paper/40"
                 }`}
               >
                 {index === activeIndex && (
-                  <span className="absolute inset-y-0 left-0 w-full origin-left animate-[project-progress_650ms_cubic-bezier(0.16,1,0.3,1)_both] bg-white" />
+                  <span className="absolute inset-y-0 left-0 w-full origin-left animate-[project-progress_650ms_cubic-bezier(0.16,1,0.3,1)_both] bg-paper" />
                 )}
               </button>
             ))}
@@ -451,7 +451,7 @@ export default function ProjectShowcase() {
               type="button"
               onClick={previous}
               aria-label="Previous project"
-              className="project-arrow group flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.025] text-zinc-300 transition-all duration-300 hover:border-white/40 hover:bg-white hover:text-black active:scale-95"
+              className="group flex h-11 w-11 items-center justify-center border border-paper/25 text-paper transition-colors duration-300 hover:border-paper hover:bg-paper hover:text-ink"
             >
               <ArrowLeftIcon className="h-5 w-5 transition-transform duration-300 group-hover:-translate-x-0.5" />
             </button>
@@ -459,7 +459,7 @@ export default function ProjectShowcase() {
               type="button"
               onClick={next}
               aria-label="Next project"
-              className="project-arrow group flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.025] text-zinc-300 transition-all duration-300 hover:border-white/40 hover:bg-white hover:text-black active:scale-95"
+              className="group flex h-11 w-11 items-center justify-center border border-paper/25 text-paper transition-colors duration-300 hover:border-paper hover:bg-paper hover:text-ink"
             >
               <ArrowRightIcon className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-0.5" />
             </button>
@@ -475,7 +475,6 @@ export default function ProjectShowcase() {
         />
         <ProjectPreviewCard project={nextProject} side="right" onClick={next} />
 
-        <div aria-hidden className="project-pedestal" />
         <div
           key={`${project.id}-${transitionKey}`}
           aria-label={`${project.title}, project ${activeIndex + 1} of ${PROJECTS.length}`}
@@ -485,13 +484,9 @@ export default function ProjectShowcase() {
               : "project-slide-previous"
           }`}
         >
-          <div className="relative drop-shadow-[0_35px_70px_rgba(0,0,0,0.65)]">
-            <div
-              aria-hidden
-              className="absolute -inset-4 -z-10 rounded-[2.5rem] bg-linear-to-br from-white/15 via-transparent to-white/5 blur-2xl"
-            />
+          <div className="reg relative">
             {project.image.fit === "video" ? (
-              <div className="aspect-4/3 overflow-hidden rounded-2xl border border-white/15 bg-black">
+              <div className="aspect-4/3 overflow-hidden border border-paper/20 bg-ink">
                 <video
                   src={project.image.src}
                   aria-label={project.image.alt}
@@ -504,11 +499,11 @@ export default function ProjectShowcase() {
               </div>
             ) : project.image.fit === "cover" ? (
               <div
-                className={`grid aspect-4/3 overflow-hidden rounded-2xl ${
+                className={`grid aspect-4/3 overflow-hidden border border-paper/20 bg-paper/20 ${
                   "stacked" in project.image && project.image.stacked
-                    ? "grid-rows-2 gap-1.5"
+                    ? "grid-rows-2 gap-px"
                     : project.image.items.length > 1
-                      ? "grid-cols-2 gap-1.5"
+                      ? "grid-cols-2 gap-px"
                       : "grid-cols-1"
                 }`}
               >
@@ -519,11 +514,7 @@ export default function ProjectShowcase() {
                     alt={img.alt}
                     width={img.width}
                     height={img.height}
-                    triggerClassName={`group relative block h-full w-full cursor-zoom-in overflow-hidden border border-white/15 text-left ${
-                      "stacked" in project.image && project.image.stacked
-                        ? "first:rounded-t-2xl last:rounded-b-2xl"
-                        : "first:rounded-l-2xl last:rounded-r-2xl"
-                    }`}
+                    triggerClassName="group relative block h-full w-full cursor-zoom-in overflow-hidden bg-ink text-left"
                   >
                     <Image
                       src={img.src}
@@ -532,7 +523,7 @@ export default function ProjectShowcase() {
                       className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
                       sizes="(min-width: 1024px) 40vw, 90vw"
                     />
-                    <span className="absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/60 text-white opacity-0 backdrop-blur transition-opacity duration-300 group-hover:opacity-100">
+                    <span className="absolute top-0 right-0 flex h-9 w-9 items-center justify-center bg-ink text-paper opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                       <ZoomIcon className="h-4 w-4" />
                     </span>
                   </ImageLightbox>
@@ -544,7 +535,7 @@ export default function ProjectShowcase() {
                 alt={project.image.alt}
                 width={project.image.width}
                 height={project.image.height}
-                triggerClassName="group relative flex aspect-4/3 w-full cursor-zoom-in flex-col items-center justify-center gap-5 overflow-hidden rounded-2xl border border-white/15 bg-white/[0.03] p-10 text-center"
+                triggerClassName="group relative flex aspect-4/3 w-full cursor-zoom-in flex-col items-center justify-center gap-5 overflow-hidden border border-paper/20 bg-ink p-10 text-center"
               >
                 <Image
                   src={project.image.src}
@@ -554,11 +545,11 @@ export default function ProjectShowcase() {
                   className="h-auto w-full max-w-55 object-contain"
                 />
                 {"caption" in project.image && project.image.caption && (
-                  <p className="text-xs font-medium tracking-[0.3em] text-zinc-500 uppercase">
+                  <p className="font-mono text-[10px] tracking-[0.3em] text-mute uppercase">
                     {project.image.caption}
                   </p>
                 )}
-                <span className="absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/60 text-white opacity-0 backdrop-blur transition-opacity duration-300 group-hover:opacity-100">
+                <span className="absolute top-0 right-0 flex h-9 w-9 items-center justify-center bg-ink text-paper opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                   <ZoomIcon className="h-4 w-4" />
                 </span>
               </ImageLightbox>
@@ -567,35 +558,37 @@ export default function ProjectShowcase() {
 
           <div className="project-details flex flex-col gap-9 lg:max-h-[min(72vh,720px)] lg:overflow-y-auto lg:pr-3">
             <div>
-              <p className="mb-3 text-xs font-medium uppercase tracking-[0.4em] text-zinc-500">
-                {project.tag}
-              </p>
-              <div className="flex flex-wrap items-center gap-3">
-                <h3 className="font-kanit text-3xl font-semibold text-white sm:text-4xl">
-                  {project.title}
-                </h3>
+              <div className="mb-4 flex flex-wrap items-center gap-3 font-mono text-[10px] tracking-[0.22em] uppercase">
+                <span className="text-mute">
+                  Case {String(activeIndex + 1).padStart(2, "0")} — {project.tag}
+                </span>
                 {project.status && (
-                  <span className="rounded-full border border-sky-400/40 bg-sky-400/10 px-3 py-1 text-xs font-medium tracking-wide text-sky-300">
+                  <span className="-rotate-3 border border-paper px-1.5 py-0.5 text-paper">
                     {project.status}
                   </span>
                 )}
               </div>
+              <h3 className="font-display text-5xl leading-[0.95] text-paper sm:text-6xl">
+                {project.title}
+              </h3>
               {project.subtitle && (
-                <p className="mt-2 text-sm text-zinc-500">{project.subtitle}</p>
+                <p className="mt-3 text-sm leading-relaxed text-mute">
+                  {project.subtitle}
+                </p>
               )}
             </div>
 
             <div className="flex flex-col gap-8">
               {project.highlights.map((h) => (
-                <div key={h.label}>
-                  <p className="mb-2 text-xs font-semibold uppercase tracking-[0.3em] text-zinc-500">
+                <div key={h.label} className="border-t border-paper/12 pt-4">
+                  <p className="mb-3 font-mono text-[10px] tracking-[0.22em] text-mute uppercase">
                     {h.label}
                   </p>
                   <div className="group relative grid cursor-default select-none">
-                    <p className="col-start-1 row-start-1 whitespace-pre-line text-base leading-relaxed text-zinc-300 transition-opacity duration-500 ease-out group-hover:opacity-0 sm:text-lg">
+                    <p className="col-start-1 row-start-1 text-base leading-relaxed whitespace-pre-line text-paper/75 transition-opacity duration-500 ease-out group-hover:opacity-0">
                       {h.en}
                     </p>
-                    <p className="font-kanit pointer-events-none col-start-1 row-start-1 whitespace-pre-line text-base leading-relaxed text-zinc-300 opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100 sm:text-lg">
+                    <p className="pointer-events-none col-start-1 row-start-1 font-thai text-base leading-relaxed whitespace-pre-line text-paper/75 opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100">
                       {h.th}
                     </p>
                   </div>
@@ -603,16 +596,10 @@ export default function ProjectShowcase() {
               ))}
             </div>
 
-            <div className="flex flex-wrap gap-2">
-              {project.stack.map((s) => (
-                <span
-                  key={s}
-                  className="rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs text-zinc-300"
-                >
-                  {s}
-                </span>
-              ))}
-            </div>
+            <p className="font-mono text-[12px] leading-relaxed text-paper/70">
+              <span className="text-mute">STACK: </span>
+              {project.stack.join(" / ")}
+            </p>
 
             {(project.github || project.youtube) && (
               <div className="flex flex-wrap gap-3">
@@ -621,7 +608,7 @@ export default function ProjectShowcase() {
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex w-fit items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm font-medium text-white transition-colors duration-300 hover:border-white/40 hover:bg-white/5"
+                    className="group inline-flex w-fit items-center gap-2 border border-paper/30 px-5 py-3 font-mono text-[11px] tracking-[0.16em] text-paper uppercase transition-colors duration-300 hover:border-paper hover:bg-paper hover:text-ink"
                   >
                     <GithubIcon className="h-4 w-4" />
                     View on GitHub
@@ -633,7 +620,7 @@ export default function ProjectShowcase() {
                     href={project.youtube}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex w-fit items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm font-medium text-white transition-colors duration-300 hover:border-white/40 hover:bg-white/5"
+                    className="group inline-flex w-fit items-center gap-2 border border-paper/30 px-5 py-3 font-mono text-[11px] tracking-[0.16em] text-paper uppercase transition-colors duration-300 hover:border-paper hover:bg-paper hover:text-ink"
                   >
                     <YoutubeIcon className="h-4 w-4" />
                     Watch Demo
@@ -646,9 +633,9 @@ export default function ProjectShowcase() {
         </div>
       </div>
 
-      <div className="flex items-center justify-between px-1 py-4 font-mono text-[9px] tracking-[0.2em] text-zinc-600 uppercase sm:px-3">
-        <span>Use arrows or swipe</span>
-        <span>Projects / Selected works</span>
+      <div className="flex items-center justify-between border-t border-paper/12 px-1 py-4 font-mono text-[9px] tracking-[0.2em] text-mute uppercase sm:px-3">
+        <span>← → or swipe</span>
+        <span>End of file</span>
       </div>
     </div>
   );

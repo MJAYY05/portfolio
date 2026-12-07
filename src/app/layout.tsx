@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
-import { Cinzel, Geist, Geist_Mono, Kanit } from "next/font/google";
+import {
+  Cinzel,
+  Geist,
+  Geist_Mono,
+  IBM_Plex_Sans_Thai,
+  Instrument_Serif,
+} from "next/font/google";
 import "./globals.css";
 import BackToTop from "@/components/BackToTop";
 import Footer from "@/components/Footer";
 import MotionExperience from "@/components/MotionExperience";
 import Navbar from "@/components/Navbar";
 import PortfolioHUD from "@/components/PortfolioHUD";
-import SiteBackground from "@/components/SiteBackground";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -18,10 +23,17 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const kanit = Kanit({
-  variable: "--font-kanit",
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+});
+
+const plexThai = IBM_Plex_Sans_Thai({
+  variable: "--font-plex-thai",
   subsets: ["latin", "thai"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["300", "400", "500", "600"],
 });
 
 const cinzel = Cinzel({
@@ -43,11 +55,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${kanit.variable} ${cinzel.variable} h-full scroll-smooth antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} ${plexThai.variable} ${cinzel.variable} h-full scroll-smooth antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-black text-white">
+      <body className="flex min-h-full flex-col bg-ink text-paper">
         <MotionExperience />
-        <SiteBackground />
         <PortfolioHUD />
         <Navbar />
         {children}

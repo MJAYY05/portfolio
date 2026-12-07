@@ -22,25 +22,23 @@ function ContactCopy({
   thai?: boolean;
 }) {
   return (
-    <div className={thai ? "font-kanit" : undefined}>
-      <p className="mb-5 flex items-center gap-3 text-[10px] font-medium tracking-[0.32em] text-zinc-500 uppercase">
-        <span className="relative flex h-2 w-2">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white/40" />
-          <span className="relative inline-flex h-2 w-2 rounded-full bg-white" />
-        </span>
-        {content.eyebrow}
-      </p>
-
-      <h2 className="max-w-4xl text-4xl leading-[1.08] font-semibold tracking-tight text-white sm:text-5xl lg:text-6xl">
+    <div className={thai ? "font-thai" : undefined}>
+      <h2
+        className={`max-w-5xl text-ink ${
+          thai
+            ? "text-4xl leading-[1.15] font-light sm:text-5xl lg:text-6xl"
+            : "font-display text-[clamp(3.25rem,8.5vw,7.5rem)] leading-[0.92] tracking-[-0.025em]"
+        }`}
+      >
         {content.title}
       </h2>
 
-      <p className="mt-7 max-w-3xl text-base leading-relaxed text-zinc-300 sm:text-lg">
+      <p className="mt-10 max-w-2xl text-base leading-relaxed text-ink/70 sm:text-lg">
         {content.body}
       </p>
 
-      <p className="mt-10 max-w-3xl border-l border-white/25 pl-5 text-sm leading-relaxed text-zinc-500 italic sm:text-base">
-        “{content.closing}”
+      <p className="mt-10 max-w-2xl border-l-2 border-ink pl-5 text-sm leading-relaxed text-ink/60 italic sm:text-base">
+        &ldquo;{content.closing}&rdquo;
       </p>
     </div>
   );
@@ -48,17 +46,22 @@ function ContactCopy({
 
 export default function ContactCTA() {
   return (
-    <div className="group relative overflow-hidden rounded-[2rem] border border-white/15 bg-black/45 p-7 backdrop-blur-md transition-colors duration-500 hover:border-white/30 sm:p-12 lg:p-16">
+    <div className="text-ink">
+      <div className="flex items-end justify-between gap-6 font-mono text-[10px] tracking-[0.2em] text-ink/60 uppercase sm:text-[11px]">
+        <span>
+          §05 <span className="mx-2 text-ink/30">—</span> Contact
+        </span>
+        <span className="flex items-center gap-2">
+          <span aria-hidden className="h-1.5 w-1.5 bg-ink [animation:blink_1.2s_steps(1)_infinite]" />
+          {ENGLISH.eyebrow}
+        </span>
+      </div>
       <div
         aria-hidden
-        className="absolute top-0 left-0 h-px w-1/3 bg-gradient-to-r from-white/80 to-transparent transition-all duration-700 group-hover:w-full"
-      />
-      <div
-        aria-hidden
-        className="absolute -top-32 -right-32 h-72 w-72 rounded-full bg-white/[0.06] blur-3xl transition-opacity duration-500 group-hover:opacity-100"
+        className="mt-3 h-2.5 [background:linear-gradient(var(--ink),var(--ink))_left_bottom/100%_1px_no-repeat,repeating-linear-gradient(90deg,var(--ink)_0_1px,transparent_1px_12px)_left_bottom/100%_4px_no-repeat] opacity-40"
       />
 
-      <div className="relative grid cursor-default select-none">
+      <div className="group relative mt-14 grid cursor-default select-none">
         <div className="col-start-1 row-start-1 transition-opacity duration-500 ease-out group-hover:opacity-0">
           <ContactCopy content={ENGLISH} />
         </div>
@@ -67,20 +70,20 @@ export default function ContactCTA() {
         </div>
       </div>
 
-      <div className="relative mt-12 flex flex-wrap gap-3">
+      <div className="mt-14 flex flex-wrap gap-3 font-mono text-[11px] tracking-[0.16em] uppercase">
         <a
           href="mailto:macvrtyuj@gmail.com"
-          className="rounded-full bg-white px-5 py-3 text-sm font-semibold text-black transition-all duration-300 hover:-translate-y-0.5 hover:bg-zinc-200"
+          className="border border-ink bg-ink px-6 py-4 text-paper transition-colors duration-300 hover:bg-transparent hover:text-ink"
         >
-          Start a conversation <span aria-hidden>↗</span>
+          Start a conversation ↗
         </a>
         <a
           href="https://www.linkedin.com/in/thanakorn-jamnongprakhon-5517a9393"
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-full border border-white/20 bg-white/[0.03] px-5 py-3 text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-white/45 hover:bg-white/10"
+          className="border border-ink/40 px-6 py-4 text-ink transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-paper"
         >
-          Connect on LinkedIn <span aria-hidden>↗</span>
+          Connect on LinkedIn ↗
         </a>
       </div>
     </div>

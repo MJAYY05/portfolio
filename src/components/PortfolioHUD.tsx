@@ -14,7 +14,9 @@ export default function PortfolioHUD() {
   const [activeSection, setActiveSection] = useState("hero");
   const progressRef = useRef<HTMLDivElement>(null);
   const scrollHintRef = useRef<HTMLAnchorElement>(null);
-  const cursorGlowRef = useRef<HTMLDivElement>(null);
+  const crossXRef = useRef<HTMLDivElement>(null);
+  const crossYRef = useRef<HTMLDivElement>(null);
+  const readoutRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let scrollFrame = 0;
@@ -74,22 +76,35 @@ export default function PortfolioHUD() {
       }
     };
 
+    const crosshair = () =>
+      [crossXRef.current, crossYRef.current, readoutRef.current];
+
     const updatePointer = () => {
       pointerFrame = 0;
-      if (!cursorGlowRef.current) return;
-      cursorGlowRef.current.style.transform = `translate3d(${pointerX - 192}px, ${pointerY - 192}px, 0)`;
+      const [crossX, crossY, readout] = crosshair();
+      if (crossX) crossX.style.transform = `translate3d(0, ${pointerY}px, 0)`;
+      if (crossY) crossY.style.transform = `translate3d(${pointerX}px, 0, 0)`;
+      if (readout) {
+        readout.style.transform = `translate3d(${pointerX + 14}px, ${pointerY + 12}px, 0)`;
+        readout.textContent = `X ${String(Math.round(pointerX)).padStart(4, "0")}  Y ${String(Math.round(pointerY + window.scrollY)).padStart(5, "0")}`;
+      }
     };
 
     const handlePointerMove = (event: PointerEvent) => {
       if (reducedMotion || event.pointerType === "touch") return;
       pointerX = event.clientX;
       pointerY = event.clientY;
-      if (cursorGlowRef.current) cursorGlowRef.current.style.opacity = "1";
+      const [crossX, crossY, readout] = crosshair();
+      if (crossX) crossX.style.opacity = "0.07";
+      if (crossY) crossY.style.opacity = "0.07";
+      if (readout) readout.style.opacity = "1";
       if (!pointerFrame) pointerFrame = requestAnimationFrame(updatePointer);
     };
 
     const hidePointerGlow = () => {
-      if (cursorGlowRef.current) cursorGlowRef.current.style.opacity = "0";
+      for (const element of crosshair()) {
+        if (element) element.style.opacity = "0";
+      }
     };
 
     updateScrollUI();
@@ -113,29 +128,27 @@ export default function PortfolioHUD() {
 
   return (
     <>
-      <div
-        ref={cursorGlowRef}
-        aria-hidden
-        className="pointer-events-none fixed top-0 left-0 z-10 hidden h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.07),rgba(255,255,255,0.025)_38%,transparent_70%)] opacity-0 mix-blend-screen transition-opacity duration-500 md:block"
-      />
+      <div ref={crossXRef} aria-hidden className="crosshair-x hidden md:block" />
+      <div ref={crossYRef} aria-hidden className="crosshair-y hidden md:block" />
+      <div ref={readoutRef} aria-hidden className="crosshair-readout hidden md:block" />
 
       <nav
         aria-label="Section progress"
-        className="site-chrome fixed top-1/2 right-5 z-40 hidden -translate-y-1/2 lg:block xl:right-8"
+        className="site-chrome fixed top-1/2 right-4 z-40 hidden -translate-y-1/2 mix-blend-difference lg:block xl:right-6"
       >
-        <p className="mb-5 text-right font-mono text-[9px] tracking-[0.24em] text-zinc-600 uppercase">
-          Route // 05
+        <p className="mb-5 text-right font-mono text-[9px] tracking-[0.24em] text-mute uppercase">
+          Index
         </p>
 
         <div className="relative">
           <div
             aria-hidden
-            className="absolute top-2 right-[5px] bottom-2 w-px bg-white/10"
+            className="absolute top-2 right-[5px] bottom-2 w-px bg-paper/12"
           />
           <div
             ref={progressRef}
             aria-hidden
-            className="absolute top-2 right-[5px] bottom-2 w-px origin-top scale-y-0 bg-white/70 shadow-[0_0_8px_rgba(255,255,255,0.45)]"
+            className="absolute top-2 right-[5px] bottom-2 w-px origin-top scale-y-0 bg-paper"
           />
 
           <ol className="relative flex flex-col gap-5">
@@ -150,24 +163,18 @@ export default function PortfolioHUD() {
                   >
                     <span
                       className={`translate-x-2 font-mono text-[10px] tracking-[0.18em] uppercase opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 ${
-                        isActive
-                          ? "translate-x-0 text-white opacity-100"
-                          : "text-zinc-500"
+                        isActive ? "bg-paper px-1.5 py-0.5 text-ink" : "text-paper"
                       }`}
                     >
                       {section.number} / {section.label}
                     </span>
                     <span
-                      className={`relative flex h-[11px] w-[11px] shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
+                      className={`relative flex h-[11px] w-[11px] shrink-0 border transition-all duration-300 ${
                         isActive
-                          ? "border-white bg-white shadow-[0_0_12px_rgba(255,255,255,0.8)]"
-                          : "border-white/25 bg-black group-hover:border-white/70"
+                          ? "rotate-45 border-paper bg-paper"
+                          : "border-paper/30 bg-ink group-hover:border-paper"
                       }`}
-                    >
-                      {isActive && (
-                        <span className="absolute h-5 w-5 animate-ping rounded-full border border-white/20" />
-                      )}
-                    </span>
+                    />
                   </a>
                 </li>
               );
@@ -179,12 +186,10 @@ export default function PortfolioHUD() {
       <a
         ref={scrollHintRef}
         href="#about"
-        className="fixed bottom-7 left-1/2 z-30 hidden -translate-x-1/2 flex-col items-center gap-3 font-mono text-[9px] tracking-[0.32em] text-zinc-500 uppercase transition-all duration-500 hover:text-white sm:flex"
+        className="fixed bottom-6 left-1/2 z-30 hidden -translate-x-1/2 items-center gap-3 font-mono text-[9px] tracking-[0.32em] text-mute uppercase transition-all duration-500 hover:text-paper sm:flex"
       >
-        <span>Scroll to explore</span>
-        <span className="relative h-8 w-px overflow-hidden bg-white/15">
-          <span className="absolute top-0 left-0 h-3 w-px animate-bounce bg-white" />
-        </span>
+        <span aria-hidden className="[animation:blink_1.2s_steps(1)_infinite]">↓</span>
+        <span>Scroll</span>
       </a>
     </>
   );

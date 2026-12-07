@@ -3,36 +3,43 @@ import CertificatesGrid from "@/components/CertificatesGrid";
 import ContactCTA from "@/components/ContactCTA";
 import HeroAboutDeck from "@/components/HeroAboutDeck";
 import ProjectShowcase from "@/components/ProjectShowcase";
+import SectionHeader from "@/components/SectionHeader";
 import SkillsList from "@/components/SkillsList";
 import TechnicalStack from "@/components/TechnicalStack";
 
+function SubHeading({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="mt-28 mb-8 flex items-center gap-4 font-mono text-[11px] tracking-[0.2em] text-mute uppercase">
+      <span className="h-2 w-2 bg-paper" aria-hidden />
+      {children}
+    </p>
+  );
+}
+
 export default function Home() {
   return (
-    <main id="top" className="flex-1 text-white">
+    <main id="top" className="flex-1 text-paper">
       <HeroAboutDeck />
 
       <section
         id="skills"
         data-section="02"
-        className="content-section scroll-mt-24 border-t border-white/10 px-6 py-32 sm:px-10 lg:px-16"
+        className="content-section scroll-mt-24 px-6 py-32 sm:px-10 lg:px-16"
       >
         <div data-reveal className="section-inner mx-auto max-w-6xl">
-          <p className="mb-4 text-xs font-medium uppercase tracking-[0.4em] text-zinc-500">
-            02
-          </p>
-          <h2 className="font-kanit mb-12 text-3xl font-semibold sm:text-4xl">
-            Skills & Certificates
-          </h2>
+          <SectionHeader
+            index="02"
+            label="Capabilities"
+            title="Skills &"
+            italic="Certificates"
+            meta="Field / Defensive · Offensive"
+          />
           <SkillsList />
 
-          <p className="mt-20 mb-8 text-xs font-medium uppercase tracking-[0.4em] text-zinc-500">
-            Technical Stack
-          </p>
+          <SubHeading>Technical Stack</SubHeading>
           <TechnicalStack />
 
-          <p className="mt-20 mb-8 text-xs font-medium uppercase tracking-[0.4em] text-zinc-500">
-            Certificates
-          </p>
+          <SubHeading>Certificates — Verified Records</SubHeading>
           <CertificatesGrid />
         </div>
       </section>
@@ -40,15 +47,16 @@ export default function Home() {
       <section
         id="project"
         data-section="03"
-        className="content-section scroll-mt-24 border-t border-white/10 px-4 py-32 sm:px-8 lg:px-10 xl:px-12"
+        className="content-section scroll-mt-24 px-4 py-32 sm:px-8 lg:px-10 xl:px-12"
       >
-        <div data-reveal className="section-inner mx-auto max-w-[1500px]">
-          <p className="mb-4 text-xs font-medium uppercase tracking-[0.4em] text-zinc-500">
-            03
-          </p>
-          <h2 className="font-kanit mb-12 text-3xl font-semibold sm:text-4xl">
-            Project
-          </h2>
+        <div data-reveal className="section-inner mx-auto max-w-375">
+          <SectionHeader
+            index="03"
+            label="Case Files"
+            title="Selected"
+            italic="Projects"
+            meta="Use ← → to browse"
+          />
           <ProjectShowcase />
         </div>
       </section>
@@ -56,15 +64,16 @@ export default function Home() {
       <section
         id="activity"
         data-section="04"
-        className="content-section scroll-mt-24 border-t border-white/10 px-6 py-32 sm:px-10 lg:px-16"
+        className="content-section scroll-mt-24 px-6 py-32 sm:px-10 lg:px-16"
       >
         <div data-reveal className="section-inner mx-auto max-w-6xl">
-          <p className="mb-4 text-xs font-medium uppercase tracking-[0.4em] text-zinc-500">
-            04
-          </p>
-          <h2 className="font-kanit mb-12 text-3xl font-semibold sm:text-4xl">
-            Activity
-          </h2>
+          <SectionHeader
+            index="04"
+            label="Field Log"
+            title="Activity"
+            italic="& Events"
+            meta="Chronological"
+          />
           <ActivityShowcase />
         </div>
       </section>
@@ -72,15 +81,9 @@ export default function Home() {
       <section
         id="contact"
         data-section="05"
-        className="content-section scroll-mt-24 border-t border-white/10 px-6 py-32 sm:px-10 lg:px-16"
+        className="content-section scroll-mt-24 bg-paper px-6 py-32 text-ink sm:px-10 lg:px-16"
       >
         <div data-reveal className="section-inner mx-auto max-w-6xl">
-          <p className="mb-4 text-xs font-medium uppercase tracking-[0.4em] text-zinc-500">
-            05
-          </p>
-          <p className="mb-12 text-xs font-medium uppercase tracking-[0.4em] text-zinc-500">
-            Contact
-          </p>
           <ContactCTA />
         </div>
       </section>

@@ -44,13 +44,14 @@ export default function BackToTop() {
       onClick={scrollToTop}
       aria-label="Back to top"
       tabIndex={visible ? 0 : -1}
-      className={`fixed bottom-6 left-6 z-50 flex h-16 w-16 items-center justify-center rounded-full border border-white/15 bg-black/70 text-white shadow-2xl backdrop-blur-md transition-all duration-300 ease-out hover:border-white/40 hover:bg-white/10 ${
+      className={`fixed bottom-4 left-4 z-50 flex h-11 items-center gap-2 border border-paper/25 bg-ink px-3.5 sm:bottom-6 sm:left-6 sm:h-12 sm:px-4 font-mono text-[10px] tracking-[0.18em] text-paper uppercase transition-all duration-300 ease-out hover:border-paper hover:bg-paper hover:text-ink ${
         visible
           ? "translate-y-0 opacity-100"
           : "pointer-events-none translate-y-4 opacity-0"
       }`}
     >
-      <ArrowUpIcon className="h-7 w-7" />
+      <ArrowUpIcon className="h-4 w-4" />
+      <span className="hidden sm:inline">Top</span>
     </button>
   );
 }

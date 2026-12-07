@@ -48,41 +48,36 @@ const STACK_GROUPS = [
 
 export default function TechnicalStack() {
   return (
-    <div className="grid gap-4 md:grid-cols-2">
+    <dl className="border-t border-paper/12">
       {STACK_GROUPS.map(({ number, title, thaiTitle, items }) => (
-        <article
+        <div
           key={title}
-          className="group relative overflow-hidden rounded-2xl border border-white/10 bg-black/30 p-6 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-white/25 hover:bg-white/[0.04] sm:p-7"
+          className="grid gap-4 border-b border-paper/12 py-6 sm:grid-cols-[4rem_20rem_1fr] sm:gap-8 sm:px-4"
         >
-          <div
-            aria-hidden
-            className="absolute top-0 left-0 h-px w-0 bg-white/70 transition-all duration-500 group-hover:w-full"
-          />
-
-          <div className="mb-7 flex items-start justify-between gap-5">
-            <div>
-              <h3 className="text-base font-semibold text-white sm:text-lg">
-                {title}
-              </h3>
-              <p className="font-kanit mt-1 text-sm text-zinc-500">
-                {thaiTitle}
-              </p>
-            </div>
-            <span className="font-mono text-xs text-zinc-600">{number}</span>
-          </div>
-
-          <ul className="flex flex-wrap gap-2">
-            {items.map((item) => (
-              <li
-                key={item}
-                className="rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-xs tracking-wide text-zinc-300 transition-colors duration-300 group-hover:border-white/20 group-hover:text-white"
-              >
-                {item}
-              </li>
+          <span className="hidden font-mono text-xs text-mute sm:block">
+            {number}
+          </span>
+          <dt>
+            <p className="text-base font-medium text-paper">{title}</p>
+            <p className="mt-1 font-thai text-sm text-mute">{thaiTitle}</p>
+          </dt>
+          <dd className="flex flex-wrap gap-x-1 gap-y-2 font-mono text-[13px] text-paper/80">
+            {items.map((item, i) => (
+              <span key={item} className="whitespace-nowrap">
+                <span className="cursor-default px-1 transition-colors duration-200 hover:bg-paper hover:text-ink">
+                  {item}
+                </span>
+                {i < items.length - 1 && (
+                  <span aria-hidden className="text-paper/25">
+                    {" "}
+                    /
+                  </span>
+                )}
+              </span>
             ))}
-          </ul>
-        </article>
+          </dd>
+        </div>
       ))}
-    </div>
+    </dl>
   );
 }

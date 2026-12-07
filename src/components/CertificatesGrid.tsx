@@ -156,125 +156,115 @@ const COMPETITION_CERTS: Certificate[] = [
   },
 ];
 
-function CertCard({ cert }: { cert: Certificate }) {
-  const highlightedCardClass =
-    cert.accent === "light"
-      ? "group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-red-500/60 bg-linear-to-r from-red-600/30 via-red-500/10 to-white/[0.08] text-left backdrop-blur-sm transition-colors duration-300 hover:border-red-500/90"
-      : cert.accent === "green"
-        ? "group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-lime-400/40 bg-lime-400/[0.03] text-left transition-colors duration-300 hover:border-lime-300/70"
-        : "group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-red-500/40 bg-red-500/[0.03] text-left transition-colors duration-300 hover:border-red-400/70";
-
-  const card = (
-    <ImageLightbox
-      src={cert.image}
-      alt={cert.title}
-      width={cert.width}
-      height={cert.height}
-      triggerClassName={
-        cert.accent
-          ? highlightedCardClass
-          : "group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] text-left transition-colors duration-300 hover:border-white/30"
-      }
-    >
-      <div
-        className={`relative overflow-hidden ${cert.wide ? "aspect-16/9" : "aspect-3/2"}`}
-      >
-        <Image
-          src={cert.image}
-          alt={cert.title}
-          fill
-          sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
-          className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
-        />
-        <span className="absolute top-4 right-4 flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-black/60 text-white opacity-0 backdrop-blur transition-opacity duration-300 group-hover:opacity-100">
-          <ZoomIcon className="h-4 w-4" />
-        </span>
-      </div>
-
-      <div className="flex flex-1 flex-col gap-2 p-5">
-        <p className="text-[11px] font-medium tracking-[0.2em] text-zinc-500 uppercase">
-          {cert.issuer}
-        </p>
-        <h4 className="font-kanit text-base leading-snug font-semibold text-white">
-          {cert.title}
-        </h4>
-        <div className="mt-auto flex items-center justify-between gap-3 pt-3 text-xs text-zinc-500">
-          <span>{cert.date}</span>
-          {cert.meta && <span className="text-right">{cert.meta}</span>}
-        </div>
-      </div>
-    </ImageLightbox>
-  );
-
-  const verifyLink = cert.verifyUrl ? (
-    <a
-      href={cert.verifyUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="absolute top-4 left-4 z-10 rounded-full border border-white/20 bg-black/70 px-3 py-1 text-[10px] font-medium tracking-[0.15em] text-white uppercase backdrop-blur-sm transition-colors duration-300 hover:border-white/50 hover:bg-black/90"
-    >
-      Verify
-    </a>
-  ) : null;
-
-  if (!cert.accent) {
-    if (!verifyLink) return card;
-    return (
-      <div className="relative h-full">
-        {card}
-        {verifyLink}
-      </div>
-    );
-  }
-
-  const glowClass =
-    cert.accent === "light"
-      ? "bg-red-500/15"
-      : cert.accent === "green"
-        ? "bg-lime-400/12"
-        : "bg-red-500/12";
+function CertCard({ cert, index }: { cert: Certificate; index: number }) {
+  const featured = cert.accent === "light";
 
   return (
-    <div className="relative h-full">
-      <div
-        aria-hidden
-        className={`absolute -inset-1.5 -z-10 rounded-3xl blur-lg ${glowClass}`}
-      />
-      {card}
-      {verifyLink}
+    <div
+      className={`relative h-full ${featured ? "bg-paper text-ink" : "bg-ink text-paper"}`}
+    >
+      <ImageLightbox
+        src={cert.image}
+        alt={cert.title}
+        width={cert.width}
+        height={cert.height}
+        triggerClassName="group flex h-full w-full flex-col text-left"
+      >
+        <div
+          className={`relative m-3 overflow-hidden ${cert.wide ? "aspect-16/9" : "aspect-3/2"}`}
+        >
+          <Image
+            src={cert.image}
+            alt={cert.title}
+            fill
+            sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
+            className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+          />
+          <span className="absolute top-0 right-0 flex h-8 w-8 items-center justify-center bg-ink text-paper opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+            <ZoomIcon className="h-4 w-4" />
+          </span>
+        </div>
+
+        <div className="flex flex-1 flex-col gap-3 px-5 pt-2 pb-5">
+          <div className="flex items-center justify-between gap-3 font-mono text-[10px] tracking-[0.18em] uppercase">
+            <span className={featured ? "text-ink/55" : "text-mute"}>
+              No. {String(index + 1).padStart(2, "0")}
+            </span>
+            {featured && (
+              <span className="-rotate-3 border border-ink px-1.5 py-0.5 text-ink">
+                Newly certified
+              </span>
+            )}
+          </div>
+          <h4 className="font-display text-2xl leading-tight">{cert.title}</h4>
+          <p
+            className={`font-mono text-[10px] tracking-[0.16em] uppercase ${featured ? "text-ink/60" : "text-mute"}`}
+          >
+            {cert.issuer}
+          </p>
+          <div
+            className={`mt-auto flex items-center justify-between gap-3 border-t pt-3 font-mono text-[11px] ${
+              featured ? "border-ink/15 text-ink/60" : "border-paper/12 text-mute"
+            }`}
+          >
+            <span>{cert.date}</span>
+            {cert.meta && <span className="text-right">{cert.meta}</span>}
+          </div>
+        </div>
+      </ImageLightbox>
+
+      {cert.verifyUrl && (
+        <a
+          href={cert.verifyUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`absolute top-3 left-3 z-10 px-2.5 py-1.5 font-mono text-[10px] tracking-[0.18em] uppercase transition-colors duration-300 ${
+            featured
+              ? "bg-ink text-paper hover:bg-paper hover:text-ink hover:outline hover:outline-ink"
+              : "bg-paper text-ink hover:bg-ink hover:text-paper hover:outline hover:outline-paper"
+          }`}
+        >
+          Verify ↗
+        </a>
+      )}
+    </div>
+  );
+}
+
+function CertGrid({
+  certs,
+  offset = 0,
+}: {
+  certs: Certificate[];
+  offset?: number;
+}) {
+  return (
+    <div className="grid gap-px border border-paper/12 bg-paper/12 sm:grid-cols-2 lg:grid-cols-3">
+      {certs.map((cert, i) => (
+        <CertCard key={cert.image} cert={cert} index={offset + i} />
+      ))}
     </div>
   );
 }
 
 export default function CertificatesGrid() {
+  const certs = CERTS.filter((cert) => !cert.hidden);
+
   return (
     <div>
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {CERTS.filter((cert) => !cert.hidden).map((cert) => (
-          <CertCard key={cert.image} cert={cert} />
-        ))}
-      </div>
+      <CertGrid certs={certs} />
 
-      <div className="mt-20">
-        <div className="mb-8 flex flex-col gap-4 border-b border-white/10 pb-5 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="mb-2 text-[10px] font-medium tracking-[0.28em] text-zinc-500 uppercase">
-              Certificates / 02
-            </p>
-            <h3 className="font-kanit text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-              Competition &amp; Activity
-            </h3>
-          </div>
-          <p className="text-[10px] tracking-[0.22em] text-zinc-600 uppercase">
+      <div className="mt-24">
+        <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <h3 className="font-display text-4xl leading-none sm:text-5xl">
+            Competition <em className="text-mute">& Activity</em>
+          </h3>
+          <p className="font-mono text-[10px] tracking-[0.2em] text-mute uppercase">
             {String(COMPETITION_CERTS.length).padStart(2, "0")} Certificates
           </p>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {COMPETITION_CERTS.map((cert) => (
-            <CertCard key={cert.image} cert={cert} />
-          ))}
-        </div>
+        <CertGrid certs={COMPETITION_CERTS} offset={certs.length} />
       </div>
     </div>
   );

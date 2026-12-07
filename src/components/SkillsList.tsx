@@ -99,30 +99,28 @@ const SKILLS = [
 
 export default function SkillsList() {
   return (
-    <div className="divide-y divide-white/10 border-y border-white/10">
+    <div className="border-t border-paper/12">
       {SKILLS.map(({ icon: Icon, title, en, th }, i) => (
         <div
           key={title}
-          className="group -mx-4 grid grid-cols-[auto_1fr] items-start gap-x-4 gap-y-3 rounded-xl px-4 py-8 transition-colors duration-300 hover:bg-white/[0.03] sm:-mx-6 sm:grid-cols-[3.5rem_14rem_1fr] sm:items-center sm:gap-x-8 sm:px-6"
+          className="group grid grid-cols-[2.5rem_1fr] items-start gap-x-4 gap-y-3 border-b border-paper/12 px-2 py-8 transition-colors duration-300 hover:bg-paper hover:text-ink sm:grid-cols-[4rem_20rem_1fr] sm:items-center sm:gap-x-8 sm:px-4"
         >
-          <span className="font-mono text-xs text-zinc-600">
+          <span className="font-mono text-xs text-mute group-hover:text-ink/50">
             {String(i + 1).padStart(2, "0")}
           </span>
 
           <div className="flex items-center gap-4">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5">
-              <Icon className="h-5 w-5 text-white" />
-            </span>
-            <h3 className="font-kanit text-xl font-semibold text-white sm:text-2xl">
+            <h3 className="font-display text-3xl leading-none sm:text-4xl">
               {title}
             </h3>
+            <Icon className="h-4 w-4 shrink-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
           </div>
 
           <div className="relative col-span-2 grid cursor-default select-none sm:col-span-1">
-            <p className="col-start-1 row-start-1 text-sm leading-relaxed text-zinc-400 transition-opacity duration-500 ease-out group-hover:opacity-0 sm:text-base">
+            <p className="col-start-1 row-start-1 text-sm leading-relaxed text-paper/65 transition-opacity duration-500 ease-out group-hover:text-ink/75 group-hover:opacity-0 sm:text-base">
               {en}
             </p>
-            <p className="font-kanit pointer-events-none col-start-1 row-start-1 text-sm leading-relaxed text-zinc-400 opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100 sm:text-base">
+            <p className="pointer-events-none col-start-1 row-start-1 font-thai text-sm leading-relaxed text-ink/75 opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100 sm:text-base">
               {th}
             </p>
           </div>

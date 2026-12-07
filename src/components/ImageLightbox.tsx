@@ -87,7 +87,7 @@ export default function ImageLightbox({
           aria-modal="true"
           aria-label={`Expanded view of ${alt}`}
           onClick={close}
-          className={`fixed inset-0 z-[120] flex min-h-dvh items-center justify-center overflow-hidden bg-black/90 p-4 backdrop-blur-md transition-opacity duration-300 ease-out sm:p-8 ${
+          className={`fixed inset-0 z-[120] flex min-h-dvh items-center justify-center overflow-hidden bg-ink/95 p-4 transition-opacity duration-300 ease-out sm:p-8 ${
             entered ? "opacity-100" : "opacity-0"
           }`}
         >
@@ -98,7 +98,7 @@ export default function ImageLightbox({
               close();
             }}
             aria-label="Close"
-            className={`absolute top-5 right-5 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-black/50 text-white backdrop-blur-md transition-all duration-300 ease-out hover:rotate-90 hover:bg-white/10 sm:top-7 sm:right-7 ${
+            className={`absolute top-5 right-5 z-10 flex h-11 w-11 items-center justify-center border border-paper/30 bg-ink text-paper transition-all duration-300 ease-out hover:bg-paper hover:text-ink sm:top-7 sm:right-7 ${
               entered ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0"
             }`}
           >
@@ -113,7 +113,7 @@ export default function ImageLightbox({
               height={height}
               priority
               onClick={(event) => event.stopPropagation()}
-              className={`h-auto max-h-[calc(100dvh-3rem)] w-auto max-w-[calc(100vw-2rem)] rounded-2xl object-contain shadow-[0_30px_100px_rgba(0,0,0,0.8)] transition-all duration-300 ease-out sm:max-h-[calc(100dvh-4rem)] sm:max-w-[calc(100vw-4rem)] ${
+              className={`h-auto max-h-[calc(100dvh-3rem)] w-auto max-w-[calc(100vw-2rem)] object-contain transition-all duration-300 ease-out sm:max-h-[calc(100dvh-4rem)] sm:max-w-[calc(100vw-4rem)] ${
                 entered
                   ? "translate-y-0 scale-100 opacity-100"
                   : "translate-y-5 scale-[0.97] opacity-0"

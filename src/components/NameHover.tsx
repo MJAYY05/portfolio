@@ -1,16 +1,19 @@
 export default function NameHover() {
   return (
-    <div className="group relative inline-block cursor-default select-none">
-      <h1 className="font-kanit text-3xl font-semibold leading-[1.05] tracking-tight text-white transition-opacity duration-500 ease-out group-hover:opacity-0 sm:text-4xl">
+    <div className="group relative inline-grid cursor-default select-none">
+      <h1 className="col-start-1 row-start-1 font-display text-[clamp(2.75rem,10vw,10rem)] leading-[0.86] tracking-[-0.03em] text-paper transition-opacity duration-500 ease-out group-hover:opacity-0">
         Thanakorn
         <br />
-        Jamnongprakhon
+        <em className="text-paper/80">Jamnongprakhon</em>
       </h1>
-      <h1 className="font-kanit pointer-events-none absolute inset-0 text-3xl font-semibold leading-[1.05] tracking-tight text-white opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100 sm:text-4xl">
+      <p
+        aria-hidden
+        className="pointer-events-none col-start-1 row-start-1 font-thai text-[clamp(2.5rem,8.5vw,8.5rem)] leading-[1.02] font-light tracking-[-0.02em] text-paper opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100"
+      >
         ธนกร
         <br />
         จำนงประโคน
-      </h1>
+      </p>
     </div>
   );
 }

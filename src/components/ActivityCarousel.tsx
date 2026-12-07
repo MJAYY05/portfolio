@@ -52,10 +52,10 @@ export default function ActivityCarousel({
               onClick={() => setIndex(imageIndex)}
               aria-label={`Show image ${imageIndex + 1} of ${images.length}`}
               aria-current={imageIndex === index ? "true" : undefined}
-              className={`h-1 rounded-full shadow-sm transition-all duration-300 ${
+              className={`h-1 transition-all duration-300 ${
                 imageIndex === index
-                  ? "w-8 bg-white"
-                  : "w-3 bg-white/35 hover:bg-white/70"
+                  ? "w-8 bg-paper"
+                  : "w-3 bg-paper/35 hover:bg-paper/70"
               }`}
             />
           ))}

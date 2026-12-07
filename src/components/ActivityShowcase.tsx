@@ -100,102 +100,75 @@ export default function ActivityShowcase() {
   }, []);
 
   return (
-    <div className="relative">
-      <div
-        aria-hidden
-        className="absolute top-1 bottom-1 left-4 w-px bg-linear-to-b from-transparent via-white/12 to-transparent sm:left-5"
-      />
-
-      <div className="flex flex-col gap-20 sm:gap-24">
-        {ACTIVITIES.map((activity, index) => {
-          const isActive = index === activeIndex;
-          return (
-            <article
-              key={activity.title}
-              ref={(el) => {
-                itemRefs.current[index] = el;
-              }}
-              data-activity-index={index}
-              className="relative grid gap-8 pl-11 sm:pl-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14"
-            >
+    <div className="relative border-t border-paper/12">
+      {ACTIVITIES.map((activity, index) => {
+        const isActive = index === activeIndex;
+        return (
+          <article
+            key={activity.title}
+            ref={(el) => {
+              itemRefs.current[index] = el;
+            }}
+            data-activity-index={index}
+            className="grid gap-8 border-b border-paper/12 py-14 sm:py-20 lg:grid-cols-[5rem_0.95fr_1.05fr] lg:gap-12"
+          >
+            <div className="flex items-center gap-3 lg:flex-col lg:items-start">
               <span
-                aria-hidden
-                className={`absolute top-0.5 left-0 flex h-8 w-8 items-center justify-center rounded-full border backdrop-blur transition-all duration-500 sm:h-10 sm:w-10 ${
-                  isActive
-                    ? "border-red-400/70 bg-red-500/15 shadow-[0_0_26px_rgba(239,68,68,0.4)]"
-                    : "border-white/15 bg-black/60"
+                className={`font-display text-5xl leading-none transition-colors duration-500 ${
+                  isActive ? "text-paper" : "text-paper/20"
                 }`}
               >
-                <span
-                  className={`h-1.5 w-1.5 rounded-full transition-colors duration-500 ${
-                    isActive ? "bg-red-400" : "bg-white/25"
-                  }`}
-                />
+                {String(index + 1).padStart(2, "0")}
               </span>
+              <span
+                aria-hidden
+                className={`h-2 w-2 transition-all duration-500 ${
+                  isActive ? "rotate-45 bg-paper" : "bg-paper/20"
+                }`}
+              />
+            </div>
 
-              <div className="flex flex-col gap-5">
-                <div>
-                  <p
-                    className={`mb-2 flex flex-wrap items-center gap-x-2 font-mono text-[10px] tracking-[0.3em] uppercase transition-colors duration-500 ${
-                      isActive ? "text-red-400" : "text-zinc-600"
-                    }`}
-                  >
-                    <span>LOG_{String(index + 1).padStart(2, "0")}</span>
-                    <span className="text-zinc-700">/</span>
-                    <span className={isActive ? "" : "text-zinc-500"}>
-                      {activity.tag}
-                    </span>
-                  </p>
-                  <h3 className="font-kanit text-2xl font-semibold text-white sm:text-3xl">
-                    {activity.title}
-                  </h3>
-                  <p className="mt-2 font-mono text-xs tracking-[0.18em] text-zinc-500 uppercase">
-                    {activity.meta}
-                  </p>
-                </div>
-
-                <div className="group relative grid cursor-default select-none">
-                  <p className="col-start-1 row-start-1 text-sm leading-relaxed text-zinc-300 transition-opacity duration-500 ease-out group-hover:opacity-0 sm:text-base">
-                    {activity.en}
-                  </p>
-                  <p className="font-kanit pointer-events-none col-start-1 row-start-1 text-sm leading-relaxed text-zinc-300 opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100 sm:text-base">
-                    {activity.th}
-                  </p>
-                </div>
-
-                <ul className="flex flex-wrap gap-2">
-                  {activity.badges.map((badge) => (
-                    <li
-                      key={badge}
-                      className="rounded-full border border-white/12 bg-white/[0.03] px-3.5 py-1.5 text-xs text-zinc-400"
-                    >
-                      {badge}
-                    </li>
-                  ))}
-                </ul>
+            <div className="flex flex-col gap-6">
+              <div>
+                <p className="mb-3 font-mono text-[10px] tracking-[0.22em] text-mute uppercase">
+                  Log_{String(index + 1).padStart(2, "0")} / {activity.tag}
+                </p>
+                <h3 className="font-display text-4xl leading-[0.98] text-paper sm:text-5xl">
+                  {activity.title}
+                </h3>
+                <p className="mt-3 font-mono text-[11px] tracking-[0.16em] text-mute uppercase">
+                  {activity.meta}
+                </p>
               </div>
 
-              <div className="relative">
-                <div
-                  aria-hidden
-                  className={`absolute -inset-4 -z-10 rounded-[2.5rem] bg-linear-to-br blur-2xl transition-colors duration-500 ${
-                    isActive
-                      ? "from-red-500/20 via-transparent to-white/5"
-                      : "from-white/15 via-transparent to-white/5"
-                  }`}
-                />
-                <div
-                  className={`relative ${activity.aspect} w-full overflow-hidden rounded-3xl border bg-black/60 transition-colors duration-500 ${
-                    isActive ? "border-red-400/40" : "border-white/15"
-                  }`}
-                >
-                  <ActivityCarousel images={activity.images} />
-                </div>
+              <div className="group relative grid cursor-default select-none">
+                <p className="col-start-1 row-start-1 text-sm leading-relaxed text-paper/75 transition-opacity duration-500 ease-out group-hover:opacity-0 sm:text-base">
+                  {activity.en}
+                </p>
+                <p className="pointer-events-none col-start-1 row-start-1 font-thai text-sm leading-relaxed text-paper/75 opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100 sm:text-base">
+                  {activity.th}
+                </p>
               </div>
-            </article>
-          );
-        })}
-      </div>
+
+              <p className="font-mono text-[11px] tracking-[0.12em] text-paper/60 uppercase">
+                {activity.badges.map((badge, i) => (
+                  <span key={badge}>
+                    [{badge}]{i < activity.badges.length - 1 ? " " : ""}
+                  </span>
+                ))}
+              </p>
+            </div>
+
+            <div
+              className={`reg relative ${activity.aspect} w-full border border-paper/20 bg-ink`}
+            >
+              <div className="absolute inset-0 overflow-hidden">
+                <ActivityCarousel images={activity.images} />
+              </div>
+            </div>
+          </article>
+        );
+      })}
     </div>
   );
 }
