@@ -241,8 +241,22 @@ export default function HeroAboutDeck() {
                   </span>
                 </div>
                 <div>
-                  <p className="font-display text-3xl leading-none">
-                    CompTIA <em>Security+</em>
+                  <p className="flex items-end gap-2.5 font-display text-3xl leading-none">
+                    {/* Wordmark is used as a mask so it takes the text colour (paper → ink on hover). */}
+                    <span
+                      role="img"
+                      aria-label="CompTIA"
+                      className="mb-[0.2em] inline-block aspect-554/123 h-[0.72em] shrink-0 bg-current"
+                      style={{
+                        maskImage: "url(/certs/comptia-logo.png)",
+                        WebkitMaskImage: "url(/certs/comptia-logo.png)",
+                        maskSize: "contain",
+                        WebkitMaskSize: "contain",
+                        maskRepeat: "no-repeat",
+                        WebkitMaskRepeat: "no-repeat",
+                      }}
+                    />
+                    <em>Security+</em>
                   </p>
                   <p className="mt-2 font-mono text-[10px] tracking-[0.18em] text-mute uppercase group-hover:text-ink/60">
                     SY0-701 · Oct 2026

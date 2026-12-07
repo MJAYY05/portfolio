@@ -8,7 +8,7 @@ function LinkedInIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-function InstagramIcon(props: SVGProps<SVGSVGElement>) {
+function TerminalIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -19,9 +19,8 @@ function InstagramIcon(props: SVGProps<SVGSVGElement>) {
       strokeLinejoin="round"
       {...props}
     >
-      <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
-      <circle cx="12" cy="12" r="4.2" />
-      <circle cx="17.3" cy="6.7" r="0.6" fill="currentColor" stroke="none" />
+      <rect x="2.5" y="4.5" width="19" height="15" rx="2.5" />
+      <path d="m7 10 3 2.5L7 15M12.5 15H17" />
     </svg>
   );
 }
@@ -52,10 +51,10 @@ export const SOCIALS = [
     target: "_blank",
   },
   {
-    label: "@mj.wyvx",
-    short: "Instagram",
-    icon: InstagramIcon,
-    href: "https://www.instagram.com/mj.wyvx/",
+    label: "TryHackMe — macvrtyuj",
+    short: "TryHackMe",
+    icon: TerminalIcon,
+    href: "https://tryhackme.com/p/macvrtyuj",
     target: "_blank",
   },
   {
